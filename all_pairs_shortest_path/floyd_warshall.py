@@ -31,6 +31,11 @@ def find_path(p,s,e):
         return "No path"
     path=[e]
     while e!=s:
+        if p[s][e] is None:
+            if len(path) == 1:
+                return "No Path"
+            path.append(s)
+            break
         e=p[s][e]
         path.append(e)
     path.reverse()
